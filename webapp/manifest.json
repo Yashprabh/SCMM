@@ -1,0 +1,135 @@
+{
+  "_version": "1.76.0",
+  "sap.app": {
+    "id": "purchase",
+    "type": "application",
+    "i18n": "i18n/i18n.properties",
+    "applicationVersion": {
+      "version": "0.0.1"
+    },
+    "title": "{{appTitle}}",
+    "description": "{{appDescription}}",
+    "resources": "resources.json",
+    "sourceTemplate": {
+      "id": "@sap/generator-fiori:basic",
+      "version": "1.19.5",
+      "toolsId": "b1ee654e-e1a0-4c3d-b57e-8561cc414da2"
+    },
+    "dataSources": {
+      "mainService": {
+        "uri": "/sap/opu/odata/sap/ZGW2054_SCMM_SRV/",
+        "type": "OData",
+        "settings": {
+          "annotations": [],
+          "localUri": "localService/mainService/metadata.xml",
+          "odataVersion": "2.0"
+        }
+      }
+    }
+  },
+  "sap.ui": {
+    "technology": "UI5",
+    "icons": {
+      "icon": "",
+      "favIcon": "",
+      "phone": "",
+      "phone@2": "",
+      "tablet": "",
+      "tablet@2": ""
+    },
+    "deviceTypes": {
+      "desktop": true,
+      "tablet": true,
+      "phone": true
+    }
+  },
+  "sap.ui5": {
+    "flexEnabled": false,
+    "dependencies": {
+      "minUI5Version": "1.143.0",
+      "libs": {
+        "sap.m": {},
+        "sap.ui.core": {}
+      }
+    },
+    "contentDensities": {
+      "compact": true,
+      "cozy": true
+    },
+    "models": {
+      "i18n": {
+        "type": "sap.ui.model.resource.ResourceModel",
+        "settings": {
+          "bundleName": "purchase.i18n.i18n"
+        }
+      },
+      "purchase": {
+        "dataSource": "mainService",
+        "preload": true,
+        "settings": {}
+      }
+    },
+    "resources": {
+      "css": [
+        {
+          "uri": "css/style.css"
+        }
+      ]
+    },
+    "routing": {
+      "config": {
+        "routerClass": "sap.m.routing.Router",
+        "controlAggregation": "pages",
+        "controlId": "app",
+        "transition": "slide",
+        "type": "View",
+        "viewType": "XML",
+        "path": "purchase.view",
+        "async": true,
+        "viewPath": "purchase.view"
+      },
+      "routes": [
+        {
+          "name": "RoutePurchaseDetails",
+          "pattern": ":?query:",
+          "target": [
+            "TargetPurchaseDetails"
+          ]
+        },
+        
+      {
+      "name": "itemdetails",
+      "pattern": "ItemDetails/{Ebeln}",
+      "target": [ "TargetItemDetails" ]
+    },
+    {
+      "name": "vendordetails",
+      "pattern": "VendorDetails/{Lifnr}",
+      "target": ["TargetVendorDetails"]
+    }
+
+      ],
+      "targets": {
+        "TargetPurchaseDetails": {
+          "id": "PurchaseDetails",
+          "name": "PurchaseDetails"
+        },
+        
+       "TargetItemDetails": {
+      "id": "ItemDetails",
+      "name": "ItemDetails"
+    },
+     "TargetVendorDetails": {
+      "id": "VendorDetails",
+      "name": "VendorDetails"
+     }
+      }
+    },
+    "rootView": {
+      "viewName": "purchase.view.App",
+      "type": "XML",
+      "id": "App",
+      "async": true
+    }
+  }
+}

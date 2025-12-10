@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<core:FragmentDefinition xmlns:core="sap.ui.core" xmlns="sap.m">
+   <Dialog title="New Entry">
+      <VBox class="sapUiSmallMargin">
+         <Label text="Ebeln" required="true" />
+         <Input id="idEbeln1" />
+         <Label text="Bukrs" />
+         <Input id="idBukrs1" />
+         <Label text="Bstyp" />
+         <Input id="idBstyp1" />
+         <Label text="Bsart" />
+         <Input id="idBsart1" />
+         <Label text="Lifnr" />
+         <ComboBox 
+         id="idLifnr1"
+         width="100%"
+         selectedKey="{purchase>Lifnr}"
+         items="{path:'purchase>/SupplierSet'}" >
+         <core:Item 
+         key="{purchase>Lifnr}"
+         text="{purchase>Lifnr}"/></ComboBox>
+         <Label text="Ekgrp" />
+         <Input id="idEkgrp1" />
+         <Label text="Kdatb" />
+         <DatePicker id="idKdatb1"  valueFormat="yyyy-MM-dd"/>
+         <Label text="Kdate" />
+         <DatePicker id="idKdate1" valueFormat="yyyy-MM-dd"/>
+      </VBox>
+      <Toolbar>
+         <ToolbarSpacer />
+         <Button text="Submit" class="sapUiSmallMargin" press="onSubmitpoh" />
+         <Button text="Close" icon="sap-icon://decline" press="onCloseDialogpoh" />
+      </Toolbar>
+   </Dialog>
+</core:FragmentDefinition>

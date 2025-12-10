@@ -1,0 +1,31 @@
+<mvc:View xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m"
+    controllerName="purchase.controller.PurchaseDetails">
+    <Page id="purchase1" title="Purchase Details" >
+        <Table id="purchaseTable"
+            items="{purchase>/PurchaseOrderHeaderSet}"
+            mode="SingleSelect">
+             <headerToolbar>
+                    <Toolbar id='toolBar'>
+                        <Title id="title" text="Header Info" level="Auto" />
+                        <ToolbarSpacer id="toolbarSpacer"/>
+                        <Button id="bt1" text="Create" press="onCreatePoh" icon="sap-icon://create"/>
+                        <Button id="bt2" text="Update" press="onUpdate" icon="sap-icon://technical-object"/>
+                        <Button id="bt3" text="Delete" press="onDelete" icon="sap-icon://delete"/>
+                    </Toolbar>
+                </headerToolbar>
+            <columns>
+                <Column id ="col1"><Text id="number" text="PO Number"/></Column>
+                <Column id ="col2"><Text id="code" text="Company Code"/></Column>
+                <Column id ="col3"><Text id="" text="Company Code"/></Column>
+                
+                
+            </columns>
+            <items>
+                <ColumnListItem id="line" type="Navigation" press="onRowSelect">
+                    <Text id="ebeln" text="{purchase>Ebeln}"/>
+                    <Text id="bukrs" text="{purchase>Bukrs}"/>
+                </ColumnListItem>
+            </items>
+        </Table>
+    </Page>
+</mvc:View>

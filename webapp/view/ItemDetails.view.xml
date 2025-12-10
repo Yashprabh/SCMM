@@ -1,0 +1,25 @@
+
+<mvc:View xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m"
+          controllerName="purchase.controller.ItemDetails">
+  <Page id="page2" title="Item Details">
+    <Table id="customerinfo"
+           items="{purchase>/PurchaseOrderItemSet}">
+      <columns>
+        <Column id="colum1"><Text id="po" text="PO"/></Column>
+        <Column id="colum2"><Text id="Itemm" text="Item"/></Column>
+        <Column id="column4"><Text id="mater" text="Material"/></Column>
+        <Column id="column5"><Text id="mfrnr" text="Mfrnr"/></Column>
+        
+      </columns>
+      <items>
+        <ColumnListItem id="items" type="Navigation" press="onRowSelect">
+          <Text id="Ebeln2" text="{purchase>Ebeln}"/>
+          <Text id="eblep" text="{purchase>Ebelp}"/>
+          <Text id="matnr" text="{purchase>Matnr}"/>
+          <Text id="mfrnr2" text="{purchase>Mfrnr}"/>
+         
+        </ColumnListItem>
+      </items>
+    </Table>
+  </Page>
+</mvc:View>

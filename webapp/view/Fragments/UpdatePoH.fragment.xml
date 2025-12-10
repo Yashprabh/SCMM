@@ -1,0 +1,29 @@
+<core:FragmentDefinition
+xmlns="sap.m"
+xmlns:core="sap.ui.core">
+<Dialog title="Update Entry">
+<VBox class="sapUiSmallMargin">
+        <Label text="Ebeln" required="true" />
+         <Input id="upEbeln" editable="false"/>
+         <Label text="Bukrs" />
+         <Input id="upBukrs" />
+         <Label text="Bstyp" />
+         <Input id="upBstyp" />
+         <Label text="Bsart" />
+         <Input id="upBsart" />
+         <Label text="Lifnr" />
+         <Input id="upLifnr" />
+         <Label text="Ekgrp" />
+         <Input id="upEkgrp" />
+         <Label text="Kdatb" />
+         <DatePicker id="upKdatb"  valueFormat="yyyy-MM-dd"/>
+         <Label text="Kdate" />
+         <DatePicker id="upKdate" valueFormat="yyyy-MM-dd"/>
+</VBox>
+<Toolbar >
+<ToolbarSpacer />   
+<Button text="Submit" class="sapUiSmallMargin" press="onUpSubmit"/>
+<Button text="Close" icon="sap-icon://decline" press="onUpClose" />
+</Toolbar>
+</Dialog>
+</core:FragmentDefinition>

@@ -1,0 +1,59 @@
+<!-- <mvc:View xmlns:mvc="sap.ui.core.mvc" xmlns="sap.m"
+    controllerName="purchase.controller.VendorDetails">
+    <Page id="purchase2" title="Purchase Details">
+        <Table id="vendorTable"
+            items="{purchase>/SupplierSet}"
+            mode="SingleSelect">
+            <columns>
+                <Column id ="colm1"><Text id="number1" text="Lifnr"/></Column>
+                <Column id ="colm2"><Text id="code1" text="land"/></Column>
+                
+            </columns>
+            <items>
+                <ColumnListItem id="line1" type="Navigation" press="onRowSelect">
+                    <Text id="lifnr" text="{purchase>Lifnr}"/>
+                    <Text id="land" text="{purchase>Land1}"/>
+                </ColumnListItem>
+            </items>
+        </Table>
+    </Page>
+</mvc:View> -->
+
+<mvc:View 
+    controllerName="purchase.controller.VendorDetails"
+    xmlns="sap.m"
+    xmlns:mvc="sap.ui.core.mvc"
+    displayBlock="true">
+    <Page id="suppliersPage"  title="Supplier Details" showNavButton="true" navButtonPress=".onNavBack">
+        <content>
+            <ObjectHeader id="supplierHeader"
+                         title="{Name1}"
+                         number="{Lifnr}"
+                         numberUnit="Vendor Account">
+                <attributes>
+                    <ObjectAttribute id="OA1" title="Country" text="{myVendorModel>/Land1}"/>
+                    <ObjectAttribute id="OA2" title="Region" text="{myVendorModel>/Regio}"/>
+                </attributes>
+            </ObjectHeader>
+            
+            <Panel id="panel1" headerText="Supplier Details" class="sapUiMediumMargin">
+                <content>
+                    <VBox id="VB1" class="sapUiMediumMargin">
+                        <Label id="lb1" text="Supplier Name:"/>
+                        <Text id="t1" text="{myVendorModel>/Name1}"/>
+                        
+                        <Label id="lb2" text="Vendor Account:"/>
+                        <Text id="t2" text="{myVendorModel>/Lifnr}"/>
+                        
+                        <Label id="lb3" text="Country:"/>
+                        <Text id="t3" text="{myVendorModel>/Land1}"/>
+                        
+                        <Label id="lb4" text="Pstlz"/>
+                        <Text id="t4" text="{myVendorModel>Pstlz}"/>
+                        
+                    </VBox>
+                </content>
+            </Panel>
+        </content>
+    </Page>
+</mvc:View>
